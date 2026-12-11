@@ -1,277 +1,454 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Igor Kordaczuk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AcademyPoint: school billing on MedusaJS · Igor Kordaczuk</title>
+    <meta
+      name="description"
+      content="MedusaJS extension for a tutoring school: families, students and course groups, recurring monthly orders and online payments with Stripe and BLIK."
+    />
+    <meta name="author" content="Igor Kordaczuk" />
+    <link rel="canonical" href="https://kordaczuk-igor.github.io/academy-point/" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Igor Kordaczuk" />
+    <meta property="og:url" content="https://kordaczuk-igor.github.io/academy-point/" />
+    <meta property="og:title" content="AcademyPoint: school billing on MedusaJS · Igor Kordaczuk" />
+    <meta
+      property="og:description"
+      content="Case study: recurring billing, family management and online payments for a tutoring school, built on MedusaJS."
+    />
+    <meta property="og:image" content="https://kordaczuk-igor.github.io/assets/img/og-academy-point.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AcademyPoint payment page" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|geist:400,500,600|geist-mono:400,500&display=swap"
+    />
     <link rel="stylesheet" href="../style.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="../site.js" defer></script>
   </head>
 
   <body>
-    <header class="profile-header">
-      <a href="/" class="home-link">
-        <img
-          src="../assets/Profilowe1.jpg"
-          alt="Igor Kordaczuk"
-          class="avatar"
-        />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
-        <div class="text">
-          <h1>Igor Kordaczuk</h1>
-          <p>My GitHub Projects</p>
-        </div>
-      </a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="../" aria-label="Igor Kordaczuk, home">
+          <span class="brand-mark" aria-hidden="true">IK</span>
+          <span class="brand-name">Igor Kordaczuk</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../#work">Work</a></li>
+          <li class="hide-sm"><a href="../#about">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main>
-      <h2>AcademyPoint</h2>
-      <p>
-        Custom <b>extension for MedusaJS</b> developed for
-        <a
-          href="https://szkolaorlow.pl"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="text-decoration: underline; color: inherit"
-        >
-          szkolaorlow.pl</a
-        >
-        to streamline the enrollment and payment management process for
-        educational courses.
-      </p>
-
-      <p class="github-link icons github-item">
-        <a
-          href="https://github.com/PyszneMaselko/medusajs-2.0-for-railway-boilerplate-VliO"
-          target="_blank"
-          class="github-item"
-        >
-          <img src="../assets/Github.png" alt="GitHub" />
-          <span class="text">AcademyPoint Repository</span>
-        </a>
-      </p>
-
-      <div class="icons">
-        <img
-          src="../assets/Stripe_Logo,_revised_2016.svg.png"
-          alt="MedusaJS_logo"
-        />
-        <img src="../assets/resend-wordmark-black.svg" alt="TS_logo" />
-        <img src="../assets/logo-medusajs.png" alt="MedusaJS_logo" />
-        <img src="../assets/Typescript_logo_2020.svg.png" alt="TS_logo" />
-        <img src="../assets/React-icon.svg.png" alt="React_logo" />
-        <img src="../assets/Railway_Logo.svg" alt="Railway_logo" />
-        <img src="../assets/Postgresql_elephant.png" alt="Postgresql_logo" />
-        <img src="../assets/nodejs-logo-vector.svg" alt="Postgresql_logo" />
-      </div>
-
-      <section class="project-desc">
-        <section>
-          <h3>Overview</h3>
-          <p>
-            Academy Point is a backend system built on top of
-            <b>MedusaJS</b> designed to automate and simplify the process of
-            managing course enrollments for students.
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <a class="back-link" href="../#work"><span class="arrow" aria-hidden="true">←</span> All projects</a>
+          <div class="case-top rise" style="--i: 0">
+            <span class="meta">Education · Billing automation</span>
+          </div>
+          <h1 class="case-title rise" style="--i: 1">AcademyPoint</h1>
+          <p class="case-lede rise" style="--i: 2">
+            Custom <b>extension for MedusaJS</b> developed for szkolaorlow.pl to streamline the enrollment and
+            payment management process for educational courses.
           </p>
-          <p>
-            Previously, the client handled registrations via email and phone,
-            and stored enrollment data in Excel spreadsheets. Processing these
-            records required significant manual work and made it difficult to
-            track customer history, manage recurring services, and collect
-            payments efficiently.
-          </p>
-          <p>The goal of this project was to create a system that:</p>
-          <ul>
-            <li>centralizes customer and order data</li>
-            <li>automates payment collection</li>
-            <li>simplifies order management</li>
-            <li>enables tracking of student enrollments and services</li>
-          </ul>
-          <p>
-            The system allows staff to create and manage orders for families
-            enrolling children in courses or tutoring sessions, while customers
-            receive email notifications and can pay for their orders online.
-          </p>
-
-          <img src="../assets/AcademyPoint-2026-03-27_21-03.png" />
-        </section>
-
-        <section>
-          <h3>Business Context</h3>
-          <p>The client runs an educational institution offering:</p>
-          <ul>
-            <li>group courses</li>
-            <li>tutoring sessions</li>
-            <li>recurring educational services</li>
-          </ul>
-          <p>
-            Each family may enroll multiple children into different courses. The
-            system supports managing families, students, and course enrollments
-            while maintaining full visibility into orders, payments, and service
-            fulfillment.
-          </p>
-        </section>
-
-        <section>
-          <h3>Key Features</h3>
-
-          <h4>1. Automated Payment Collection</h4>
-          <p>
-            The platform includes a payment automation system integrated with:
-          </p>
-          <ul>
-            <li>Stripe</li>
-            <li>BLIK payments</li>
-          </ul>
-          <p>
-            Customers receive an email containing their order and a payment
-            link. They can complete the payment independently without staff
-            intervention.
-          </p>
-          <p><b>Key capabilities:</b></p>
-          <ul>
-            <li>automated payment requests</li>
-            <li>payment status tracking</li>
-            <li>integration with Medusa order lifecycle</li>
-            <li>support for online payment methods commonly used in Poland</li>
-          </ul>
-
-          <video class="preview" controls>
-            <source src="../assets/PaymentSystem.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <h4>2. Family Management</h4>
-          <p>
-            A custom family management module was implemented to reflect the
-            real-world structure of the client’s customers.
-          </p>
-          <ul>
-            <li>grouping multiple students under a single family</li>
-            <li>tracking order history for each family</li>
-            <li>creating new orders for existing families</li>
-            <li>scheduling future orders</li>
-            <li>automatic renewal of recurring services</li>
-          </ul>
-
-          <p style="margin-top: 30px">
-            Create family student and parent profiles to simplify order
-            management and billing.
-          </p>
-          <video class="preview" controls>
-            <source src="../assets/FamilyCreate.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <p style="margin-top: 30px">Edit family members</p>
-          <video class="preview" controls>
-            <source src="../assets/FamilyEdit.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <p style="margin-top: 30px">Schedule upcoming billing for a family</p>
-          <video class="preview" controls>
-            <source src="../assets/AddDraftOrder.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <p style="margin-top: 30px">Draft order renewal</p>
-          <video class="preview" controls>
-            <source src="../assets/DraftOrderTrigger.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <h4>3. Course and Student Management</h4>
-          <p>The system introduces domain logic for managing:</p>
-          <ul>
-            <li>students</li>
-            <li>course groups</li>
-            <li>enrollments</li>
-          </ul>
-          <p>
-            Each student can be assigned to specific course groups, allowing
-            administrators to track whether the services delivered match the
-            ordered and paid services.
-          </p>
-          <ul>
-            <li>verification of enrollment vs purchased services</li>
-            <li>monitoring group capacity</li>
-            <li>managing student-course assignments</li>
-            <li>
-              ensuring operational consistency between orders and course
-              participation
-            </li>
-          </ul>
-        </section>
-
-        <p style="margin-top: 30px">
-          AcademyPoint allows a quick overview of which student attends which
-          class groups, enabling the owner to efficiently verify whether course
-          billing aligns with the lists of participants assigned to each group.
-        </p>
-        <video class="preview" controls>
-          <source src="../assets/Attendance.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-
-        <section>
-          <h3>System Architecture</h3>
-          <p>
-            The solution is implemented as a custom extension to
-            <b>MedusaJS</b>, leveraging its modular architecture to introduce
-            domain-specific functionality.
-          </p>
-          <p><b>Core components include:</b></p>
-          <ul>
-            <li>custom modules extending Medusa services</li>
-            <li>payment integrations</li>
-            <li>order lifecycle automation</li>
-            <li>domain entities for families, students, and course groups</li>
-          </ul>
-          <p>
-            The backend acts as the operational hub for managing educational
-            services and customer payments.
-          </p>
-        </section>
-
-        <section>
-          <h3>Benefits</h3>
-          <ul>
-            <li>
-              reduced manual work previously required for Excel-based workflows
-            </li>
-            <li>centralized management of families, students, and orders</li>
-            <li>automated payment collection</li>
-            <li>improved visibility into customer history</li>
-            <li>reduced administrative overhead</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>Future Improvements</h3>
-          <ul>
-            <li>customer self-service portal</li>
-            <li>automated reminders for unpaid orders</li>
-            <li>attendance tracking for course sessions</li>
-            <li>reporting and analytics for enrollment trends</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>Client</h3>
-          <p>
-            Developed for:
+          <div class="case-actions rise" style="--i: 3">
             <a
-              href="https://szkolaorlow.pl"
+              class="btn btn-primary"
+              href="https://github.com/PyszneMaselko/medusajs-2.0-for-railway-boilerplate-VliO"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration: underline; color: inherit"
             >
-              szkolaorlow.pl</a
-            ><br />
-            Educational services provider specializing in courses and tutoring
-            for students.
-          </p>
-        </section>
-      </section>
+              Repository <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href="https://szkolaorlow.pl" target="_blank" rel="noopener noreferrer">
+              szkolaorlow.pl <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <dl class="facts rise" style="--i: 4">
+            <div>
+              <dt>Role</dt>
+              <dd>Main developer: backend modules, workflows and admin UI</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>Feb - Mar 2026</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>2 developers</dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>szkolaorlow.pl</dd>
+            </div>
+            <div class="facts-wide">
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags">
+                  <li>MedusaJS 2</li>
+                  <li>Node.js</li>
+                  <li>TypeScript</li>
+                  <li>React (Medusa Admin)</li>
+                  <li>PostgreSQL</li>
+                  <li>Stripe</li>
+                  <li>BLIK</li>
+                  <li>Resend</li>
+                  <li>MinIO</li>
+                  <li>Railway</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure class="media case-cover container reveal">
+          <div class="media-frame">
+            <img
+              src="../assets/img/academypoint-payment.webp"
+              width="1800"
+              height="903"
+              fetchpriority="high"
+              alt="AcademyPoint payment page: order details for two courses and a Payment Completed confirmation"
+            />
+          </div>
+          <figcaption>The page a parent sees after paying for an order from the e-mail link.</figcaption>
+        </figure>
+
+        <div class="case-layout container">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#role">My role</a></li>
+              <li><a href="#context">Business context</a></li>
+              <li><a href="#features">Key features</a></li>
+              <li><a href="#challenges">Engineering challenges</a></li>
+              <li><a href="#architecture">System architecture</a></li>
+              <li><a href="#numbers">In numbers</a></li>
+              <li><a href="#benefits">Benefits</a></li>
+              <li><a href="#future">Future improvements</a></li>
+              <li><a href="#client">Client</a></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <section id="overview">
+              <h2>Overview</h2>
+              <p>
+                AcademyPoint is a backend system built on top of <b>MedusaJS</b> designed to automate and simplify the
+                process of managing course enrollments for students.
+              </p>
+              <p>
+                Previously, the client handled registrations via email and phone, and stored enrollment data in Excel
+                spreadsheets. Processing these records required significant manual work and made it difficult to track
+                customer history, manage recurring services, and collect payments efficiently.
+              </p>
+              <p>The goal of this project was to create a system that:</p>
+              <ul>
+                <li>centralizes customer and order data</li>
+                <li>automates payment collection</li>
+                <li>simplifies order management</li>
+                <li>enables tracking of student enrollments and services</li>
+              </ul>
+              <p>
+                The system allows staff to create and manage orders for families enrolling children in courses or
+                tutoring sessions, while customers receive email notifications and can pay for their orders online.
+              </p>
+              <figure class="media">
+                <div class="media-frame" style="background: #fff">
+                  <img
+                    src="../assets/img/academypoint-admin.webp"
+                    width="1072"
+                    height="701"
+                    loading="lazy"
+                    decoding="async"
+                    alt="AcademyPoint data model: Academy, Course, CourseGroup, Family and Customer entities, plus DraftOrderSchedule linked to Order"
+                  />
+                </div>
+                <figcaption>
+                  Data model: academies, courses and course groups, families and customers, plus the draft-order
+                  schedule used for recurring billing.
+                </figcaption>
+              </figure>
+            </section>
+
+            <section id="role">
+              <h2>My role</h2>
+              <p>
+                Main developer in a team of two, February to March 2026. I built the custom modules (academy, family
+                and order schedule), the workflows and the scheduled job behind recurring billing, the payment e-mails
+                and most of the admin pages used by the school staff.
+              </p>
+            </section>
+
+            <section id="context">
+              <h2>Business context</h2>
+              <p>The client runs an educational institution offering:</p>
+              <ul>
+                <li>group courses</li>
+                <li>tutoring sessions</li>
+                <li>recurring educational services</li>
+              </ul>
+              <p>
+                Each family may enroll multiple children into different courses. The system supports managing
+                families, students, and course enrollments while maintaining full visibility into orders, payments,
+                and service fulfillment.
+              </p>
+            </section>
+
+            <section id="features">
+              <h2>Key features</h2>
+
+              <h3>Automated payment collection</h3>
+              <p>The platform includes a payment automation system integrated with <b>Stripe</b> and <b>BLIK</b> payments.</p>
+              <p>
+                Customers receive an email containing their order and a payment link. They can complete the payment
+                independently without staff intervention.
+              </p>
+              <p class="label">Key capabilities:</p>
+              <ul>
+                <li>automated payment requests</li>
+                <li>payment status tracking</li>
+                <li>integration with the Medusa order lifecycle</li>
+                <li>support for online payment methods commonly used in Poland</li>
+              </ul>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/PaymentSystem.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </figure>
+
+              <h3>Family management</h3>
+              <p>
+                A custom family management module was implemented to reflect the real-world structure of the client's
+                customers:
+              </p>
+              <ul>
+                <li>grouping multiple students under a single family</li>
+                <li>tracking order history for each family</li>
+                <li>creating new orders for existing families</li>
+                <li>scheduling future orders</li>
+                <li>automatic renewal of recurring services</li>
+              </ul>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/FamilyCreate.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>Create family, student and parent profiles to simplify order management and billing.</figcaption>
+              </figure>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/FamilyEdit.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>Edit family members.</figcaption>
+              </figure>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/AddDraftOrder.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>Schedule upcoming billing for a family.</figcaption>
+              </figure>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/DraftOrderTrigger.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>Draft order renewal.</figcaption>
+              </figure>
+
+              <h3>Course and student management</h3>
+              <p>The system introduces domain logic for managing students, course groups and enrollments.</p>
+              <p>
+                Each student can be assigned to specific course groups, allowing administrators to track whether the
+                services delivered match the ordered and paid services:
+              </p>
+              <ul>
+                <li>verification of enrollment vs purchased services</li>
+                <li>monitoring group capacity</li>
+                <li>managing student-course assignments</li>
+                <li>ensuring operational consistency between orders and course participation</li>
+              </ul>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/Attendance.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>
+                  A quick overview of which student attends which class groups, so the owner can verify that course
+                  billing matches the lists of participants assigned to each group.
+                </figcaption>
+              </figure>
+            </section>
+
+            <section id="challenges">
+              <h2>Engineering challenges</h2>
+              <div class="challenges">
+                <div class="challenge">
+                  <h3>Recurring billing without a subscription engine</h3>
+                  <p>
+                    Medusa has no subscriptions out of the box, so I modelled a billing schedule as its own module
+                    linked to a draft order. A scheduled job picks up the schedules that are due and runs a workflow
+                    that converts the draft into a real order; an order-placed subscriber then e-mails the family a
+                    payment link. For recurring services the same workflow first clones the order into next month's
+                    draft, with its own payment collection and a new trigger date. If a later step fails, a
+                    compensation step removes the clone.
+                  </p>
+                </div>
+
+                <div class="challenge">
+                  <h3>Paying without an account</h3>
+                  <p>
+                    Parents should not have to register to pay for a course. The e-mail links to a payment page that
+                    resolves the order through its payment collection, using a small custom store endpoint, so the
+                    whole payment works without a storefront account.
+                  </p>
+                </div>
+
+                <div class="challenge">
+                  <h3>A school modelled on a commerce engine</h3>
+                  <p>
+                    Academies, courses and course groups live in their own module; families group parent and student
+                    customers. Both are connected to Medusa customers and orders with module links instead of changes
+                    to the core, so the family page in the admin can show orders, scheduled draft orders and course
+                    attendance side by side without touching Medusa's own tables.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="architecture">
+              <h2>System architecture</h2>
+              <p>
+                The solution is implemented as a custom extension to <b>MedusaJS</b>, leveraging its modular
+                architecture to introduce domain-specific functionality.
+              </p>
+              <p class="label">Core components include:</p>
+              <ul>
+                <li>custom modules extending Medusa services</li>
+                <li>payment integrations</li>
+                <li>order lifecycle automation</li>
+                <li>domain entities for families, students, and course groups</li>
+              </ul>
+              <p>The backend acts as the operational hub for managing educational services and customer payments.</p>
+            </section>
+
+            <section id="numbers">
+              <h2>In numbers</h2>
+              <dl class="stats">
+                <div>
+                  <dt>domain modules (academy, family, order schedule)</dt>
+                  <dd>3</dd>
+                </div>
+                <div>
+                  <dt>workflows</dt>
+                  <dd>16</dd>
+                </div>
+                <div>
+                  <dt>API routes</dt>
+                  <dd>14</dd>
+                </div>
+              </dl>
+              <p>5 custom admin pages, 1 admin widget and 1 scheduled job, delivered in about six weeks.</p>
+            </section>
+
+            <section id="benefits">
+              <h2>Benefits</h2>
+              <ul>
+                <li>reduced manual work previously required for Excel-based workflows</li>
+                <li>centralized management of families, students, and orders</li>
+                <li>automated payment collection</li>
+                <li>improved visibility into customer history</li>
+                <li>reduced administrative overhead</li>
+              </ul>
+            </section>
+
+            <section id="future">
+              <h2>Future improvements</h2>
+              <ul>
+                <li>customer self-service portal</li>
+                <li>automated reminders for unpaid orders</li>
+                <li>attendance tracking for course sessions</li>
+                <li>reporting and analytics for enrollment trends</li>
+              </ul>
+            </section>
+
+            <section id="client">
+              <h2>Client</h2>
+              <p>
+                Developed for
+                <a class="text-link" href="https://szkolaorlow.pl" target="_blank" rel="noopener noreferrer">szkolaorlow.pl</a>,
+                an educational services provider specializing in courses and tutoring for students.
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <nav class="case-next" aria-label="Next project">
+          <a class="container" href="../cap-man/">
+            <span>
+              <span class="meta">Next project</span>
+              <strong>Cap-Man</strong>
+            </span>
+            <span class="next-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© <span data-year>2026</span> Igor Kordaczuk</p>
+        <ul class="footer-links">
+          <li><a href="mailto:kordaczukigor@gmail.com">Email</a></li>
+          <li><a href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="../">All projects</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

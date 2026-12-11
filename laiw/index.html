@@ -1,322 +1,470 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Igor Kordaczuk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LAiW: AI legal-document store · Igor Kordaczuk</title>
+    <meta
+      name="description"
+      content="Legal-tech store on MedusaJS: contracts generated with the OpenAI API as structured data, rendered to DOCX and PDF, with a lawyer review step before delivery."
+    />
+    <meta name="author" content="Igor Kordaczuk" />
+    <link rel="canonical" href="https://kordaczuk-igor.github.io/laiw/" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Igor Kordaczuk" />
+    <meta property="og:url" content="https://kordaczuk-igor.github.io/laiw/" />
+    <meta property="og:title" content="LAiW: AI legal-document store · Igor Kordaczuk" />
+    <meta
+      property="og:description"
+      content="Case study: OpenAI structured outputs, DOCX and PDF generation and a lawyer-in-the-loop workflow built on MedusaJS."
+    />
+    <meta property="og:image" content="https://kordaczuk-igor.github.io/assets/img/og-laiw.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LAiW admin with an AI-generated contract" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|geist:400,500,600|geist-mono:400,500&display=swap"
+    />
     <link rel="stylesheet" href="../style.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="../site.js" defer></script>
   </head>
 
   <body>
-    <header class="profile-header">
-      <a href="/" class="home-link">
-        <img
-          src="../assets/Profilowe1.jpg"
-          alt="Igor Kordaczuk"
-          class="avatar"
-        />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
-        <div class="text">
-          <h1>Igor Kordaczuk</h1>
-          <p>My GitHub Projects</p>
-        </div>
-      </a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="../" aria-label="Igor Kordaczuk, home">
+          <span class="brand-mark" aria-hidden="true">IK</span>
+          <span class="brand-name">Igor Kordaczuk</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../#work">Work</a></li>
+          <li class="hide-sm"><a href="../#about">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main>
-      <h2>LAiW</h2>
-      <p>
-        Custom <b>legal-tech platform</b> developed for scalable generation and
-        distribution of legal documents, initiated by
-        <a
-          href="https://baitlaw.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="text-decoration: underline; color: inherit"
-        >
-          baitlaw.com</a
-        >.
-      </p>
-
-      <p class="github-link icons github-item">
-        <a
-          href="https://github.com/PyszneMaselko/medusajs-2.0-for-railway-boilerplate"
-          target="_blank"
-          class="github-item"
-        >
-          <img src="../assets/Github.png" alt="GitHub" />
-          <span class="text">LAiW Repository</span>
-        </a>
-      </p>
-
-      <div class="icons">
-        <img
-          src="../assets/Stripe_Logo,_revised_2016.svg.png"
-          alt="MedusaJS_logo"
-        />
-        <img src="../assets/SendGrid_2016_Logo.png" alt="TS_logo" />
-        <img src="../assets/logo-medusajs.png" alt="MedusaJS_logo" />
-        <img src="../assets/Typescript_logo_2020.svg.png" alt="TS_logo" />
-        <img src="../assets/React-icon.svg.png" alt="React_logo" />
-        <img src="../assets/Railway_Logo.svg" alt="Railway_logo" />
-        <img src="../assets/Postgresql_elephant.png" alt="Postgresql_logo" />
-        <img src="../assets/nodejs-logo-vector.svg" alt="Postgresql_logo" />
-      </div>
-
-      <section class="project-desc">
-        <section>
-          <h3>Overview</h3>
-          <p>
-            Laiw is a backend-driven system designed to automate the creation,
-            customization, and sale of legal agreements for individual clients.
-            The platform enables users to purchase legally reviewed, AI-assisted
-            contracts at a significantly lower cost compared to traditional
-            legal services.
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <a class="back-link" href="../#work"><span class="arrow" aria-hidden="true">←</span> All projects</a>
+          <div class="case-top rise" style="--i: 0">
+            <span class="meta">Legal tech · AI document generation</span>
+          </div>
+          <h1 class="case-title rise" style="--i: 1">LAiW</h1>
+          <p class="case-lede rise" style="--i: 2">
+            Custom <b>legal-tech platform</b> for scalable generation and distribution of legal documents, initiated
+            by baitlaw.com. Customers buy a contract like any other product; the backend generates it with the
+            <b>OpenAI API</b> and delivers it as DOCX and PDF.
           </p>
-          <p>
-            Traditionally, preparing legal documents required direct interaction
-            with a lawyer, leading to higher costs and limited scalability. Laiw
-            addresses this by combining automation with legal oversight—
-            documents are generated using <b>OpenAI API</b> and optionally
-            reviewed or refined by legal professionals.
-          </p>
-          <p>The goal of this project was to create a system that:</p>
-          <ul>
-            <li>enables scalable distribution of legal documents</li>
-            <li>automates document generation using AI</li>
-            <li>integrates e-commerce workflows for contract sales</li>
-            <li>supports legal review and editing processes</li>
-            <li>maintains context-aware document generation history</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>Business Context</h3>
-          <p>The startup operates in the legal-tech space, focusing on:</p>
-          <ul>
-            <li>standardized legal agreements for individuals</li>
-            <li>cost-efficient alternatives to traditional legal services</li>
-            <li>digital distribution of contracts via an online store</li>
-          </ul>
-          <p>
-            The business model is based on high-volume sales of legal templates
-            enhanced with AI-generated personalization. Each purchased document
-            is tailored to the customer’s input and optionally verified by a
-            lawyer.
-          </p>
-        </section>
-
-        <section>
-          <h3>Key Features</h3>
-
-          <h4>1. Automated Contract Generation</h4>
-          <p>
-            The system automatically generates legal documents immediately after
-            order completion.
-          </p>
-          <p><b>Workflow:</b></p>
-          <ul>
-            <li>customer selects a contract product</li>
-            <li>fills out a structured form with required legal data</li>
-            <li>completes payment</li>
-            <li>backend processes the order</li>
-            <li>contract is generated using <b>OpenAI API</b></li>
-          </ul>
-
-          <p><b>Key capabilities:</b></p>
-          <ul>
-            <li>dynamic prompt generation based on product type</li>
-            <li>injection of user-provided data into contract templates</li>
-            <li>context-aware AI generation per document</li>
-            <li>instant contract creation after purchase</li>
-          </ul>
-
-          <p>
-            Each product (contract type) has a predefined prompt template that
-            guides the AI in generating the appropriate document structure and
-            content.
-          </p>
-
-          <h4>2. Document Output and Editing Pipeline</h4>
-          <p>
-            Generated contracts are produced in multiple formats to support both
-            automation and manual review.
-          </p>
-
-          <p><b>Formats:</b></p>
-          <ul>
-            <li>.docx (editable format)</li>
-            <li>.pdf (finalized document)</li>
-          </ul>
-
-          <p>
-            The system uses <b>LibreOffice</b> for document conversion,
-            enabling:
-          </p>
-          <ul>
-            <li>seamless transformation between formats</li>
-            <li>easy editing by legal staff</li>
-            <li>compatibility with standard legal workflows</li>
-          </ul>
-
-          <p>
-            Lawyers can review, adjust, and finalize documents before delivery
-            if required.
-          </p>
-
-          <video class="preview" controls>
-            <source src="../assets/LAiW_SampleOrder.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <p style="margin-top: 30px">
-            The person responsible for preparing the document has the ability to
-            re-prompt it or manually upload a revised version.
-          </p>
-          <video class="preview" controls>
-            <source
-              src="../assets/LAiW_DocumentManualUpload.mp4"
-              type="video/mp4"
-            />
-            Your browser does not support the video tag.
-          </video>
-
-          <h4>3. Admin Dashboard and Document Lifecycle</h4>
-          <p>
-            The platform includes a management interface for handling contracts
-            and their lifecycle.
-          </p>
-
-          <p><b>Core functionalities:</b></p>
-          <ul>
-            <li>uploading new contract templates</li>
-            <li>editing and refining generated documents</li>
-            <li>managing product-specific prompts</li>
-            <li>tracking order-related document generation</li>
-          </ul>
-
-          <p>
-            Each contract instance is treated as a separate conversational
-            thread with AI, meaning:
-          </p>
-          <ul>
-            <li>the system preserves generation context</li>
-            <li>subsequent edits or regenerations are context-aware</li>
-            <li>the AI "understands" the history of the document</li>
-          </ul>
-
-          <p>
-            This enables iterative refinement rather than one-off generation.
-          </p>
-
-          <h4>4. E-commerce Integration</h4>
-          <p>Laiw operates as an online store for legal documents.</p>
-
-          <ul>
-            <li>product catalog of legal agreements</li>
-            <li>order processing and payment handling</li>
-            <li>automatic backend triggers after purchase</li>
-            <li>
-              seamless connection between checkout and document generation
-            </li>
-          </ul>
-
-          <p>
-            The system ensures that every completed order results in an
-            immediately generated, personalized legal document.
-          </p>
-
-          <h4>5. AI Contract Builder (Standalone Tool)</h4>
-          <p>
-            In addition to predefined products, the platform offers a flexible
-            contract creation tool.
-          </p>
-
-          <ul>
-            <li>free-form contract generation using <b>OpenAI API</b></li>
-            <li>user-driven input without fixed templates</li>
-            <li>rapid prototyping of custom agreements</li>
-          </ul>
-
-          <p>
-            This feature extends the platform beyond structured products into a
-            general-purpose legal document generator.
-          </p>
-
-          <video class="preview" controls>
-            <source
-              src="../assets/LAiW_DocumentGenerator.mp4"
-              type="video/mp4"
-            />
-            Your browser does not support the video tag.
-          </video>
-        </section>
-
-        <section>
-          <h3>System Architecture</h3>
-          <p>Laiw is built as a modular backend system integrating:</p>
-          <ul>
-            <li>AI generation via OpenAI API</li>
-            <li>document processing using LibreOffice</li>
-            <li>e-commerce order handling</li>
-            <li>custom domain logic for legal products and documents</li>
-          </ul>
-
-          <p><b>Core components:</b></p>
-          <ul>
-            <li>order processing pipeline</li>
-            <li>prompt management system</li>
-            <li>document generation engine</li>
-            <li>admin dashboard</li>
-            <li>AI conversation context layer</li>
-          </ul>
-
-          <p>
-            The backend acts as the central orchestration layer connecting
-            payments, AI generation, and document management.
-          </p>
-        </section>
-
-        <section>
-          <h3>Benefits</h3>
-          <ul>
-            <li>significant cost reduction for end users</li>
-            <li>scalable legal document generation</li>
-            <li>automation of repetitive legal drafting tasks</li>
-            <li>streamlined workflow for legal review</li>
-            <li>centralized management of contracts and orders</li>
-            <li>improved turnaround time for document delivery</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>Future Improvements</h3>
-          <ul>
-            <li>customer self-service panel for document access and edits</li>
-            <li>automated legal validation checks</li>
-            <li>versioning and audit trails for contracts</li>
-            <li>advanced prompt customization per user segment</li>
-            <li>analytics on document usage and demand</li>
-            <li>deeper human-in-the-loop review workflows</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>Client</h3>
-          <p>
-            Developed for:
+          <div class="case-actions rise" style="--i: 3">
             <a
-              href="https://baitlaw.com"
+              class="btn btn-primary"
+              href="https://github.com/PyszneMaselko/medusajs-2.0-for-railway-boilerplate"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration: underline; color: inherit"
             >
-              baitlaw.com</a
-            ><br />
-            Legal-tech initiative focused on scalable delivery of legal services
-            for individual clients.
-          </p>
-        </section>
-      </section>
+              Repository <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href="https://baitlaw.com" target="_blank" rel="noopener noreferrer">
+              baitlaw.com <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <dl class="facts rise" style="--i: 4">
+            <div>
+              <dt>Role</dt>
+              <dd>Sole developer: backend, AI pipeline and admin extensions</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>Mar 2025 - Apr 2026</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>1 developer</dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>baitlaw.com</dd>
+            </div>
+            <div class="facts-wide">
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags">
+                  <li>MedusaJS 2</li>
+                  <li>Node.js</li>
+                  <li>TypeScript</li>
+                  <li>OpenAI API (GPT-4o)</li>
+                  <li>Zod</li>
+                  <li>docx</li>
+                  <li>LibreOffice</li>
+                  <li>PostgreSQL</li>
+                  <li>S3 / MinIO</li>
+                  <li>Stripe</li>
+                  <li>SendGrid</li>
+                  <li>Railway</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure class="media case-cover container reveal">
+          <div class="media-frame">
+            <img
+              src="../assets/img/laiw-document-review.webp"
+              width="1800"
+              height="895"
+              fetchpriority="high"
+              alt="LAiW admin: an AI-generated rental agreement in the PDF viewer next to the customer's form, with DOCX and PDF downloads, Upload new and Confirm buttons"
+            />
+          </div>
+          <figcaption>Document review in the Medusa admin: the generated contract, the customer's input and the review actions.</figcaption>
+        </figure>
+
+        <div class="case-layout container">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#role">My role</a></li>
+              <li><a href="#context">Business context</a></li>
+              <li><a href="#features">Key features</a></li>
+              <li><a href="#challenges">Engineering challenges</a></li>
+              <li><a href="#architecture">System architecture</a></li>
+              <li><a href="#numbers">In numbers</a></li>
+              <li><a href="#benefits">Benefits</a></li>
+              <li><a href="#future">Future improvements</a></li>
+              <li><a href="#client">Client</a></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <section id="overview">
+              <h2>Overview</h2>
+              <p>
+                LAiW is a backend-driven system designed to automate the creation, customization, and sale of legal
+                agreements for individual clients. The platform enables users to purchase legally reviewed,
+                AI-assisted contracts at a significantly lower cost compared to traditional legal services.
+              </p>
+              <p>
+                Traditionally, preparing legal documents required direct interaction with a lawyer, leading to higher
+                costs and limited scalability. LAiW addresses this by combining automation with legal oversight:
+                documents are generated using the <b>OpenAI API</b> and optionally reviewed or refined by legal
+                professionals.
+              </p>
+              <p>The goal of this project was to create a system that:</p>
+              <ul>
+                <li>enables scalable distribution of legal documents</li>
+                <li>automates document generation using AI</li>
+                <li>integrates e-commerce workflows for contract sales</li>
+                <li>supports legal review and editing processes</li>
+                <li>maintains context-aware document generation history</li>
+              </ul>
+            </section>
+
+            <section id="role">
+              <h2>My role</h2>
+              <p>
+                Sole developer, from the first prototype in March 2025 to April 2026. I designed the data model and
+                wrote the custom Medusa modules (documents, prompts, digital-product fulfilment and SendGrid
+                notifications), the AI generation pipeline, the DOCX and PDF rendering and the admin extensions used by
+                the legal team.
+              </p>
+            </section>
+
+            <section id="context">
+              <h2>Business context</h2>
+              <p>The startup operates in the legal-tech space, focusing on:</p>
+              <ul>
+                <li>standardized legal agreements for individuals</li>
+                <li>cost-efficient alternatives to traditional legal services</li>
+                <li>digital distribution of contracts via an online store</li>
+              </ul>
+              <p>
+                The business model is based on high-volume sales of legal templates enhanced with AI-generated
+                personalization. Each purchased document is tailored to the customer's input and optionally verified
+                by a lawyer.
+              </p>
+            </section>
+
+            <section id="features">
+              <h2>Key features</h2>
+
+              <h3>Automated contract generation</h3>
+              <p>The system automatically generates legal documents immediately after order completion.</p>
+              <p class="label">Workflow:</p>
+              <ul>
+                <li>customer selects a contract product</li>
+                <li>fills out a structured form with required legal data</li>
+                <li>completes payment</li>
+                <li>backend processes the order</li>
+                <li>contract is generated using the <b>OpenAI API</b></li>
+              </ul>
+              <p class="label">Key capabilities:</p>
+              <ul>
+                <li>dynamic prompt generation based on product type</li>
+                <li>injection of user-provided data into contract templates</li>
+                <li>context-aware AI generation per document</li>
+                <li>instant contract creation after purchase</li>
+              </ul>
+              <p>
+                Each product (contract type) has a predefined prompt template that guides the AI in generating the
+                appropriate document structure and content.
+              </p>
+
+              <h3>Document output and editing pipeline</h3>
+              <p>Generated contracts are produced in multiple formats to support both automation and manual review:</p>
+              <ul>
+                <li><b>.docx</b> (editable format)</li>
+                <li><b>.pdf</b> (finalized document)</li>
+              </ul>
+              <p>The system uses <b>LibreOffice</b> for document conversion, enabling:</p>
+              <ul>
+                <li>seamless transformation between formats</li>
+                <li>easy editing by legal staff</li>
+                <li>compatibility with standard legal workflows</li>
+              </ul>
+              <p>Lawyers can review, adjust, and finalize documents before delivery if required.</p>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/LAiW_SampleOrder.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </figure>
+
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/LAiW_DocumentManualUpload.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <figcaption>
+                  The person responsible for preparing the document can re-prompt it or manually upload a revised
+                  version.
+                </figcaption>
+              </figure>
+
+              <h3>Admin dashboard and document lifecycle</h3>
+              <p>The platform includes a management interface for handling contracts and their lifecycle.</p>
+              <p class="label">Core functionalities:</p>
+              <ul>
+                <li>uploading new contract templates</li>
+                <li>editing and refining generated documents</li>
+                <li>managing product-specific prompts</li>
+                <li>tracking order-related document generation</li>
+              </ul>
+              <p>Each contract instance is treated as a separate conversational thread with the AI, meaning:</p>
+              <ul>
+                <li>the system preserves generation context</li>
+                <li>subsequent edits or regenerations are context-aware</li>
+                <li>the AI "understands" the history of the document</li>
+              </ul>
+              <p>This enables iterative refinement rather than one-off generation.</p>
+
+              <h3>E-commerce integration</h3>
+              <p>LAiW operates as an online store for legal documents:</p>
+              <ul>
+                <li>product catalog of legal agreements</li>
+                <li>order processing and payment handling</li>
+                <li>automatic backend triggers after purchase</li>
+                <li>seamless connection between checkout and document generation</li>
+              </ul>
+              <p>
+                The system ensures that every completed order results in an immediately generated, personalized legal
+                document.
+              </p>
+
+              <h3>AI contract builder (standalone tool)</h3>
+              <p>In addition to predefined products, the platform offers a flexible contract creation tool:</p>
+              <ul>
+                <li>free-form contract generation using the <b>OpenAI API</b></li>
+                <li>user-driven input without fixed templates</li>
+                <li>rapid prototyping of custom agreements</li>
+              </ul>
+              <p>
+                This feature extends the platform beyond structured products into a general-purpose legal document
+                generator.
+              </p>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/LAiW_DocumentGenerator.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </figure>
+            </section>
+
+            <section id="challenges">
+              <h2>Engineering challenges</h2>
+              <div class="challenges">
+                <div class="challenge">
+                  <h3>Making AI output safe to print</h3>
+                  <p>
+                    A contract cannot be free-form chat output. GPT-4o is called with Structured Outputs: a Zod schema
+                    (title, date line, parties, numbered clauses, signatures) is passed as the response format and the
+                    response is validated again on the server. The model only fills in the content; the layout is
+                    rendered by code with the <code>docx</code> library, so every contract has the same structure and
+                    typography.
+                  </p>
+                </div>
+
+                <div class="challenge">
+                  <h3>Edits that remember the document</h3>
+                  <p>
+                    Each document keeps its own conversation history in the database. Re-prompting appends the new
+                    instruction to that history, so a change such as "add a deposit clause" is applied to the existing
+                    contract instead of generating a new one from scratch.
+                  </p>
+                </div>
+
+                <div class="challenge">
+                  <h3>PDF conversion inside the container</h3>
+                  <p>
+                    Legal staff edit DOCX, clients receive PDF. LibreOffice runs headless inside the Railway container
+                    (installed through Nixpacks together with the fonts the documents need) and converts each DOCX to
+                    PDF on the server. Both files are stored in S3-compatible storage and linked to the order item.
+                  </p>
+                </div>
+
+                <div class="challenge">
+                  <h3>A lawyer in the loop</h3>
+                  <p>
+                    Every document has a status: Ordered, AI generated or Uploaded manually, Confirmed, Sent (or
+                    Error). The legal team can re-prompt it, replace the file with their own version or confirm it,
+                    and only a confirmed document is sent to the client. The AI step retries automatically on API
+                    errors, so a temporary outage does not lose an order.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="architecture">
+              <h2>System architecture</h2>
+              <p>LAiW is built as a modular backend system integrating:</p>
+              <ul>
+                <li>AI generation via the OpenAI API</li>
+                <li>document processing using LibreOffice</li>
+                <li>e-commerce order handling</li>
+                <li>custom domain logic for legal products and documents</li>
+              </ul>
+              <p class="label">Core components:</p>
+              <ul>
+                <li>order processing pipeline</li>
+                <li>prompt management system</li>
+                <li>document generation engine</li>
+                <li>admin dashboard</li>
+                <li>AI conversation context layer</li>
+              </ul>
+              <p>
+                The backend acts as the central orchestration layer connecting payments, AI generation, and document
+                management.
+              </p>
+            </section>
+
+            <section id="numbers">
+              <h2>In numbers</h2>
+              <dl class="stats">
+                <div>
+                  <dt>custom Medusa modules</dt>
+                  <dd>4</dd>
+                </div>
+                <div>
+                  <dt>workflows</dt>
+                  <dd>20</dd>
+                </div>
+                <div>
+                  <dt>API routes</dt>
+                  <dd>22</dd>
+                </div>
+              </dl>
+              <p>The Medusa admin was extended with 4 custom pages and 3 widgets for the legal team.</p>
+            </section>
+
+            <section id="benefits">
+              <h2>Benefits</h2>
+              <ul>
+                <li>significant cost reduction for end users</li>
+                <li>scalable legal document generation</li>
+                <li>automation of repetitive legal drafting tasks</li>
+                <li>streamlined workflow for legal review</li>
+                <li>centralized management of contracts and orders</li>
+                <li>improved turnaround time for document delivery</li>
+              </ul>
+            </section>
+
+            <section id="future">
+              <h2>Future improvements</h2>
+              <ul>
+                <li>customer self-service panel for document access and edits</li>
+                <li>automated legal validation checks</li>
+                <li>versioning and audit trails for contracts</li>
+                <li>advanced prompt customization per user segment</li>
+                <li>analytics on document usage and demand</li>
+                <li>deeper human-in-the-loop review workflows</li>
+              </ul>
+            </section>
+
+            <section id="client">
+              <h2>Client</h2>
+              <p>
+                Developed for
+                <a class="text-link" href="https://baitlaw.com" target="_blank" rel="noopener noreferrer">baitlaw.com</a>,
+                a legal-tech initiative focused on scalable delivery of legal services for individual clients.
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <nav class="case-next" aria-label="Next project">
+          <a class="container" href="../academy-point/">
+            <span>
+              <span class="meta">Next project</span>
+              <strong>AcademyPoint</strong>
+            </span>
+            <span class="next-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© <span data-year>2026</span> Igor Kordaczuk</p>
+        <ul class="footer-links">
+          <li><a href="mailto:kordaczukigor@gmail.com">Email</a></li>
+          <li><a href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="../">All projects</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

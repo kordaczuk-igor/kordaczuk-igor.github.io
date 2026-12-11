@@ -1,81 +1,185 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Igor Kordaczuk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cap-Man: multithreading in Java · Igor Kordaczuk</title>
+    <meta
+      name="description"
+      content="Academic Java project focused on multithreading: a simplified Pac-Man-style game with power-ups, several map sizes and a saved high-score table."
+    />
+    <meta name="author" content="Igor Kordaczuk" />
+    <link rel="canonical" href="https://kordaczuk-igor.github.io/cap-man/" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Igor Kordaczuk" />
+    <meta property="og:url" content="https://kordaczuk-igor.github.io/cap-man/" />
+    <meta property="og:title" content="Cap-Man: multithreading in Java · Igor Kordaczuk" />
+    <meta property="og:description" content="Academic Java project focused on multithreading and basic game logic." />
+    <meta property="og:image" content="https://kordaczuk-igor.github.io/assets/img/og-cap-man.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cap-Man gameplay" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|geist:400,500,600|geist-mono:400,500&display=swap"
+    />
     <link rel="stylesheet" href="../style.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="../site.js" defer></script>
   </head>
 
   <body>
-    <header class="profile-header">
-      <a href="/" class="home-link">
-        <img
-          src="../assets/Profilowe1.jpg"
-          alt="Igor Kordaczuk"
-          class="avatar"
-        />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
-        <div class="text">
-          <h1>Igor Kordaczuk</h1>
-          <p>My GitHub Projects</p>
-        </div>
-      </a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="../" aria-label="Igor Kordaczuk, home">
+          <span class="brand-mark" aria-hidden="true">IK</span>
+          <span class="brand-name">Igor Kordaczuk</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../#work">Work</a></li>
+          <li class="hide-sm"><a href="../#about">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main>
-      <h2>Cap-man</h2>
-      <p>
-        Academic <b>Java project</b> focused on multithreading and basic game
-        logic implementation.
-      </p>
-
-      <p class="github-link icons github-item">
-        <a href="https://github.com/PyszneMaselko/Cap-Man" target="_blank" class="github-item">
-          <img src="../assets/Github.png" alt="GitHub" />
-          <span class="text">Cap-Man Repository</span>
-        </a>
-      </p>
-
-      <section class="project-desc">
-        <section>
-          <h3>Overview</h3>
-          <p>
-            Cap-man is a simple academic project developed as part of university
-            coursework, focused on learning proper multithreading in
-            <b>Java</b>.
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <a class="back-link" href="../#work"><span class="arrow" aria-hidden="true">←</span> All projects</a>
+          <div class="case-top rise" style="--i: 0">
+            <span class="meta">Academic project</span>
+          </div>
+          <h1 class="case-title rise" style="--i: 1">Cap-Man</h1>
+          <p class="case-lede rise" style="--i: 2">
+            Academic <b>Java project</b> focused on multithreading and basic game logic implementation.
           </p>
-          <p>
-            The game is a basic and intentionally simplified recreation of
-            Pac-Man, designed primarily to demonstrate thread handling.
-          </p>
-        </section>
+          <div class="case-actions rise" style="--i: 3">
+            <a class="btn btn-primary" href="https://github.com/PyszneMaselko/Cap-Man" target="_blank" rel="noopener noreferrer">
+              Repository <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
 
-        <section>
-          <h3>Key Features</h3>
-          <ul>
-            <li>multiple map sizes</li>
-            <li>high score saving to file</li>
-            <li>classic Pac-Man style gameplay</li>
-            <li>
-              power-ups:
-              <ul>
-                <li>ghost freeze</li>
-                <li>teleportation</li>
-                <li>player speed boost</li>
-                <li>ghost slowdown</li>
-              </ul>
-            </li>
-          </ul>
+          <dl class="facts rise" style="--i: 4">
+            <div>
+              <dt>Type</dt>
+              <dd>University coursework</dd>
+            </div>
+            <div>
+              <dt>Language</dt>
+              <dd>Java</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Multithreading</dd>
+            </div>
+          </dl>
+        </header>
 
-          <video class="preview" controls>
-            <source
-              src="../assets/Capman.mp4"
-              type="video/mp4"
+        <figure class="media case-cover container reveal">
+          <div class="media-frame">
+            <img
+              src="../assets/img/capman.webp"
+              width="1066"
+              height="543"
+              fetchpriority="high"
+              alt="Cap-Man gameplay: maze, ghosts, lives and the score counter"
             />
-            Your browser does not support the video tag.
-          </video>
-        </section>
-      </section>
+          </div>
+        </figure>
+
+        <div class="case-layout container">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#features">Key features</a></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <section id="overview">
+              <h2>Overview</h2>
+              <p>
+                Cap-Man is a simple academic project developed as part of university coursework, focused on learning
+                proper multithreading in <b>Java</b>.
+              </p>
+              <p>
+                The game is a basic and intentionally simplified recreation of Pac-Man, designed primarily to
+                demonstrate thread handling.
+              </p>
+            </section>
+
+            <section id="features">
+              <h2>Key features</h2>
+              <ul>
+                <li>multiple map sizes</li>
+                <li>high score saving to file</li>
+                <li>classic Pac-Man style gameplay</li>
+                <li>
+                  power-ups:
+                  <ul>
+                    <li>ghost freeze</li>
+                    <li>teleportation</li>
+                    <li>player speed boost</li>
+                    <li>ghost slowdown</li>
+                  </ul>
+                </li>
+              </ul>
+              <figure class="media">
+                <div class="media-frame">
+                  <video controls preload="metadata" playsinline>
+                    <source src="../assets/Capman.mp4#t=0.1" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </figure>
+            </section>
+          </div>
+        </div>
+
+        <nav class="case-next" aria-label="Next project">
+          <a class="container" href="../eazyboosting/">
+            <span>
+              <span class="meta">Next project</span>
+              <strong>EazyBoosting</strong>
+            </span>
+            <span class="next-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© <span data-year>2026</span> Igor Kordaczuk</p>
+        <ul class="footer-links">
+          <li><a href="mailto:kordaczukigor@gmail.com">Email</a></li>
+          <li><a href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="../">All projects</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

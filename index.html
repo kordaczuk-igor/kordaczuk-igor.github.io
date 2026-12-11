@@ -1,107 +1,402 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Igor Kordaczuk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Igor Kordaczuk · Full-stack TypeScript developer</title>
+    <meta
+      name="description"
+      content="Full-stack TypeScript developer building MedusaJS backends and Next.js storefronts: a live reverse marketplace with Stripe Connect payouts, an AI legal-document store and a school billing system."
+    />
+    <meta name="author" content="Igor Kordaczuk" />
+    <link rel="canonical" href="https://kordaczuk-igor.github.io/" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Igor Kordaczuk" />
+    <meta property="og:url" content="https://kordaczuk-igor.github.io/" />
+    <meta property="og:title" content="Igor Kordaczuk · Full-stack TypeScript developer" />
+    <meta
+      property="og:description"
+      content="Case studies: a live reverse marketplace on MedusaJS, an AI legal-document store and a school billing system."
+    />
+    <meta property="og:image" content="https://kordaczuk-igor.github.io/assets/img/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Igor Kordaczuk, full-stack TypeScript developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|geist:400,500,600|geist-mono:400,500&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="site.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Igor Kordaczuk",
+        "jobTitle": "Full-stack TypeScript developer",
+        "url": "https://kordaczuk-igor.github.io/",
+        "image": "https://kordaczuk-igor.github.io/assets/img/portrait.webp",
+        "sameAs": ["https://github.com/PyszneMaselko"],
+        "knowsAbout": ["TypeScript", "Node.js", "MedusaJS", "Next.js", "React", "PostgreSQL", "Stripe", "Stripe Connect", "PayPal", "OpenAI API"]
+      }
+    </script>
   </head>
 
   <body>
-    <header class="profile-header">
-      <a href="/" class="home-link">
-        <img
-          src="./assets/Profilowe1.jpg"
-          alt="Igor Kordaczuk"
-          class="avatar"
-        />
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="text">
-          <h1>Igor Kordaczuk</h1>
-          <p>My GitHub Projects</p>
-        </div>
-      </a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="./" aria-label="Igor Kordaczuk, home">
+          <span class="brand-mark" aria-hidden="true">IK</span>
+          <span class="brand-name">Igor Kordaczuk</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li class="hide-sm"><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+              <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main>
-      <div class="projects">
-        <h1>MedusaJS - Ecommerce extensions</h1>
-        <div class="icons">
-          <img src="./assets/logo-medusajs.png" alt="MedusaJS_logo" />
-          <img src="./assets/Typescript_logo_2020.svg.png" alt="TS_logo" />
-          <img src="./assets/React-icon.svg.png" alt="React_logo" />
-          <img src="./assets/Railway_Logo.svg" alt="Railway_logo" />
-          <img src="./assets/Postgresql_elephant.png" alt="Postgresql_logo" />
-          <img src="./assets/nodejs-logo-vector.svg" alt="Postgresql_logo" />
-        </div>
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="hero-intro rise" style="--i: 0">
+              <strong>Igor Kordaczuk</strong>
+              <span>Full-stack TypeScript developer</span>
+            </p>
+            <h1 class="hero-title rise" style="--i: 1">
+              I build commerce backends that handle <span class="mark">real money.</span>
+            </h1>
+            <p class="hero-sub rise" style="--i: 2">
+              Custom MedusaJS modules, payment providers, marketplace payouts and Next.js storefronts, built
+              for real clients since 2025.
+            </p>
+            <div class="hero-actions rise" style="--i: 3">
+              <a class="btn btn-primary" href="mailto:kordaczukigor@gmail.com">Email me</a>
+              <a class="btn btn-secondary" href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">
+                GitHub <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
 
-        <a class="project" href="academy-point">
-          <h2>AcademyPoint – Simplifying the client billing process</h2>
-          <p>
-            Custom <b>extension for MedusaJS</b> developed for
-            <b>szkolaorlow.pl</b>
-            to streamline the enrollment and payment management process for
-            educational courses.
-          </p>
-
-          <div class="image-slider">
+          <figure class="portrait rise" style="--i: 2">
             <img
-              src="./assets/AcademyPointPaymentScreen.png"
-              alt="Payment screen"
+              src="assets/img/portrait.webp"
+              width="880"
+              height="1100"
+              alt="Portrait of Igor Kordaczuk"
+              fetchpriority="high"
             />
-          </div>
-        </a>
-
-        <a class="project" href="laiw">
-          <h2>
-            LAiW - OpenAI API used to simplify the process of creating legal
-            documents
-          </h2>
-          <p>
-            Custom <b>legal-tech platform</b> developed for scalable generation
-            and distribution of legal documents, initiated by
-            <b>baitlaw.com</b>.
-          </p>
-          <div class="image-slider">
-            <img src="./assets/LAiWScreen.png" alt="LAiW ScreenShot" />
-          </div>
-        </a>
-
-        <a class="project">
-          <div class="badge">Work in progress</div>
-          <h2>Eazyboosting - Reversed Marketplace extension</h2>
-          <p>
-            Eazyboosting is a startup in the niche of rank boosting for computer
-            games. I am involved in developing an
-            <b>extension that implements the Reversed Marketplace logic</b>,
-            which will be the core of the startup’s operations.
-          </p>
-          <div class="image-slider">
-            <img src="./assets/EazyboostingScreen.png" alt="LAiW ScreenShot" />
-          </div>
-        </a>
-
-        <h1>Academy Projects</h1>
-        <div class="icons">
-          <img
-            src="./assets/Java_programming_language_logo.svg.png"
-            style="height: 60px !important"
-            alt="Java_logo"
-          />
-          <img src="./assets/Python-logo-notext.svg.png" alt="JPython_logo" />
+          </figure>
         </div>
+      </section>
 
-        <a class="project" href="cap-man">
-          <h2>Cap Man</h2>
-          <p>
-            Cap-man is a simple academic project developed as part of university
-            coursework, focused on learning proper multithreading in
-            <b>Java</b>.
-          </p>
-          <div class="image-slider">
-            <img src="./assets/CapManScreen.png" alt="Payment screen" />
+      <!-- Work -->
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-lede">
+              Three systems built for real clients, each with a full case study: what the business needed, what
+              I built and the hardest engineering problems along the way.
+            </p>
           </div>
-        </a>
-      </div>
+
+          <a class="feature-card reveal" href="eazyboosting/">
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="badge badge-live">Live in production</span>
+                <span class="meta">Jul 2026 - present</span>
+              </div>
+              <div>
+                <h3 class="feature-title">EazyBoosting</h3>
+                <p class="feature-kicker">Reverse marketplace for gaming services</p>
+              </div>
+              <p>
+                End-to-end <b>reverse marketplace built on MedusaJS + Next.js</b>: players post a request,
+                verified providers compete with proposals, the platform takes the payment (<b>Stripe, PayPal</b>),
+                runs the job with real-time chat and pays providers out through <b>Stripe Connect</b>.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>MedusaJS 2</li>
+                <li>Next.js 15</li>
+                <li>Stripe Connect</li>
+                <li>PayPal</li>
+                <li>PostgreSQL</li>
+                <li>Server-Sent Events</li>
+              </ul>
+              <dl class="mini-stats">
+                <div>
+                  <dt>API endpoints</dt>
+                  <dd>~130</dd>
+                </div>
+                <div>
+                  <dt>backend modules</dt>
+                  <dd>18</dd>
+                </div>
+                <div>
+                  <dt>payment providers</dt>
+                  <dd>2</dd>
+                </div>
+              </dl>
+              <span class="link-arrow">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/img/eazyboosting-architecture.webp"
+                width="2000"
+                height="1760"
+                loading="lazy"
+                decoding="async"
+                alt="EazyBoosting system architecture: Next.js storefront and Medusa admin on top of a Medusa 2 backend with custom modules, connected to Stripe, PayPal and other services"
+              />
+            </div>
+          </a>
+
+          <div class="work-grid">
+            <a class="work-card reveal" href="laiw/">
+              <div class="work-card-media">
+                <img
+                  src="assets/img/laiw-document-review.webp"
+                  width="1800"
+                  height="895"
+                  loading="lazy"
+                  decoding="async"
+                  alt="LAiW admin: an AI-generated rental agreement next to the customer's form, with DOCX and PDF downloads and a Confirm button"
+                />
+              </div>
+              <div class="work-card-body">
+                <p class="meta">2025 - 2026 · Sole developer</p>
+                <h3 class="work-card-title">LAiW</h3>
+                <p>
+                  Legal-tech store for <b>baitlaw.com</b>. Every purchased contract is generated with the
+                  <b>OpenAI API</b> as structured data, rendered to DOCX and PDF, and can be reviewed by a lawyer
+                  before delivery.
+                </p>
+                <ul class="tags" aria-label="Technologies">
+                  <li>MedusaJS 2</li>
+                  <li>OpenAI API</li>
+                  <li>Zod</li>
+                  <li>LibreOffice</li>
+                  <li>SendGrid</li>
+                </ul>
+                <span class="link-arrow">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+
+            <a class="work-card reveal" href="academy-point/">
+              <div class="work-card-media is-light">
+                <img
+                  src="assets/img/academypoint-payment.webp"
+                  width="1800"
+                  height="903"
+                  loading="lazy"
+                  decoding="async"
+                  alt="AcademyPoint payment page: order details for two courses and a completed payment"
+                  style="object-position: center"
+                />
+              </div>
+              <div class="work-card-body">
+                <p class="meta">2026 · Main developer, team of 2</p>
+                <h3 class="work-card-title">AcademyPoint</h3>
+                <p>
+                  Billing system for the tutoring school <b>szkolaorlow.pl</b>: families, students and course
+                  groups in MedusaJS, recurring monthly orders and online payments instead of Excel and phone calls.
+                </p>
+                <ul class="tags" aria-label="Technologies">
+                  <li>MedusaJS 2</li>
+                  <li>Stripe</li>
+                  <li>BLIK</li>
+                  <li>Scheduled jobs</li>
+                  <li>Medusa Admin</li>
+                </ul>
+                <span class="link-arrow">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </div>
+
+          <h3 class="subhead reveal">Academic projects</h3>
+          <a class="compact-card reveal" href="cap-man/">
+            <img
+              src="assets/img/capman.webp"
+              width="1066"
+              height="543"
+              loading="lazy"
+              decoding="async"
+              alt="Cap-Man gameplay: maze, ghosts and the score counter"
+            />
+            <div>
+              <h4>Cap-Man</h4>
+              <p>
+                University project in <b>Java</b> focused on multithreading: a simplified Pac-Man-style game with
+                power-ups and a saved high-score table.
+              </p>
+            </div>
+            <span class="link-arrow">Details <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Toolbox -->
+      <section class="section" id="toolbox">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title">Toolbox</h2>
+            <p class="section-lede">Everything listed here is used in at least one of the projects above.</p>
+          </div>
+
+          <div class="toolbox reveal">
+            <div class="toolbox-group">
+              <h3>Languages</h3>
+              <ul class="chips">
+                <li>TypeScript</li>
+                <li>SQL</li>
+                <li>Java</li>
+                <li>Python</li>
+              </ul>
+            </div>
+            <div class="toolbox-group">
+              <h3>Backend</h3>
+              <ul class="chips">
+                <li>Node.js</li>
+                <li>MedusaJS 2</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>REST APIs</li>
+                <li>Server-Sent Events</li>
+              </ul>
+            </div>
+            <div class="toolbox-group">
+              <h3>Frontend</h3>
+              <ul class="chips">
+                <li>Next.js</li>
+                <li>React</li>
+                <li>Tailwind CSS</li>
+                <li>Medusa Admin SDK</li>
+              </ul>
+            </div>
+            <div class="toolbox-group">
+              <h3>Integrations and infrastructure</h3>
+              <ul class="chips">
+                <li>Stripe</li>
+                <li>Stripe Connect</li>
+                <li>PayPal</li>
+                <li>OpenAI API</li>
+                <li>Resend</li>
+                <li>SendGrid</li>
+                <li>Railway</li>
+                <li>S3 / MinIO</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="about-text reveal">
+            <h2 class="section-title">About</h2>
+            <p>
+              I'm a full-stack developer working mostly in TypeScript. Most of my client work is built on
+              <b>MedusaJS 2</b>: custom modules and data models, workflows with compensation steps, payment
+              providers, scheduled jobs and admin extensions, together with the <b>Next.js</b> storefronts on top.
+            </p>
+            <p>
+              The projects here have one thing in common: correctness matters. A payout has to be sent exactly
+              once, a contract has to be right before a lawyer signs it off, and a school's monthly bills have to
+              go out without anyone opening a spreadsheet.
+            </p>
+          </div>
+
+          <div class="reveal">
+            <h3 class="timeline-title">Client projects</h3>
+            <ol class="timeline">
+              <li>
+                <time>Jul 2026 - now</time>
+                <div>
+                  <strong>EazyBoosting</strong>
+                  <span>Full-stack developer, team of 2. Reverse marketplace, live in production.</span>
+                </div>
+              </li>
+              <li>
+                <time>Feb - Mar 2026</time>
+                <div>
+                  <strong>AcademyPoint</strong>
+                  <span>Main developer, team of 2. Billing system for szkolaorlow.pl.</span>
+                </div>
+              </li>
+              <li>
+                <time>Mar 2025 - Apr 2026</time>
+                <div>
+                  <strong>LAiW</strong>
+                  <span>Sole developer. AI legal-document store for baitlaw.com.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact" id="contact">
+        <div class="container reveal">
+          <h2 class="contact-title">Have a role or a project in mind?</h2>
+          <p class="contact-sub">
+            Write to me. A code walkthrough of the private projects is available on request.
+          </p>
+          <div class="contact-row">
+            <a class="email-link" href="mailto:kordaczukigor@gmail.com">kordaczukigor@gmail.com</a>
+            <button class="btn btn-secondary copy-btn" type="button" data-copy="kordaczukigor@gmail.com">
+              Copy address
+            </button>
+          </div>
+          <ul class="contact-links">
+            <li>
+              <a class="btn btn-secondary" href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">
+                GitHub <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <!-- TODO: add when ready, same markup as GitHub above:
+            <li><a class="btn btn-secondary" href="https://www.linkedin.com/in/YOUR-PROFILE/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="btn btn-secondary" href="assets/Igor-Kordaczuk-CV.pdf" target="_blank" rel="noopener">CV (PDF) <span class="arrow" aria-hidden="true">↗</span></a></li>
+            -->
+          </ul>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© <span data-year>2026</span> Igor Kordaczuk</p>
+        <ul class="footer-links">
+          <li><a href="mailto:kordaczukigor@gmail.com">Email</a></li>
+          <li><a href="https://github.com/PyszneMaselko" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>
